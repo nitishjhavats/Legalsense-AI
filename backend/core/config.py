@@ -35,8 +35,8 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     # ── Server ──────────────────────────────────────────────
-    HOST: str = "0.0.0.0"
-    PORT: int = 8000
+    # Bind host/port are set on the uvicorn command line (see
+    # docker/Dockerfile.backend), not here.
     ALLOWED_ORIGINS: list[str] = [
         "http://localhost:5173",
         "http://localhost:3000",
@@ -54,7 +54,8 @@ class Settings(BaseSettings):
     QDRANT_TIMEOUT_SECONDS: int = 30
 
     # ── Embeddings ──────────────────────────────────────────
-    EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
+    # The model itself is pinned in chains/embedding.py (Gemini
+    # text-embedding-004); dimension here must match its output.
     EMBEDDING_DIMENSION: int = 768
     EMBEDDING_BATCH_SIZE: int = 100
 
@@ -94,10 +95,6 @@ class Settings(BaseSettings):
 
     # ── Data Paths ──────────────────────────────────────────
     DATA_DIR: Path = _PROJECT_ROOT / "data"
-
-    @property
-    def raw_data_dir(self) -> Path:
-        return self.DATA_DIR / "raw"
 
     @property
     def processed_data_dir(self) -> Path:

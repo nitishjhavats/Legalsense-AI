@@ -1,0 +1,32 @@
+# Keep the build context small — without this, COPY frontend/ pulls in
+# node_modules and dist, and COPY scripts/ pulls in __pycache__.
+
+.git
+.github
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Local env / secrets
+.env
+*.env
+
+# Docs and tooling that never belong in an image
+ai-context/
+tests/
+*.md
+.claude/

@@ -40,9 +40,10 @@ the required values. `.env` is gitignored; never commit real secrets.
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `HOST` | string | `0.0.0.0` | Bind address (used when running `uvicorn` directly, not via the Docker `CMD`) |
-| `PORT` | int | `8000` | Bind port |
 | `ALLOWED_ORIGINS` | JSON array of strings | `["http://localhost:5173", "http://localhost:3000", "http://localhost:8080"]` | CORS allow-list, consumed by `CORSMiddleware` in `backend/main.py`. **Must include your deployed frontend's exact origin in production.** |
+
+Bind host and port aren't settings — they're passed on the `uvicorn` command
+line (`docker/Dockerfile.backend`'s `CMD`, or your own invocation locally).
 
 ## Database
 
@@ -64,9 +65,13 @@ the required values. `.env` is gitignored; never commit real secrets.
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `EMBEDDING_MODEL` | string | `all-MiniLM-L6-v2` | **Informational only** — the actual embedding calls in `backend/chains/embedding.py` hardcode Gemini's `text-embedding-004` model name (`GEMINI_EMBED_MODEL`), not this setting. Kept for documentation/future use; don't expect changing it to switch embedding models. |
 | `EMBEDDING_DIMENSION` | int | `768` | Must match the embedding model's actual output dimension — used when creating the Qdrant collection's vector config |
 | `EMBEDDING_BATCH_SIZE` | int | `100` | Texts per Gemini embedding API call during ingestion |
+
+The embedding model itself isn't configurable — it's pinned as
+`GEMINI_EMBED_MODEL` (`text-embedding-004`) in `backend/chains/embedding.py`.
+Changing which model is used means editing that constant and updating
+`EMBEDDING_DIMENSION` to match its output size.
 
 ## LLM provider
 
@@ -124,7 +129,7 @@ successfully and fail on the first chat/search request.
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `DATA_DIR` | path | `<repo root>/data` | Base directory; `raw_data_dir`/`processed_data_dir` properties derive `data/raw` and `data/processed` from it |
+| `DATA_DIR` | path | `<repo root>/data` | Base directory; the `processed_data_dir` property derives `data/processed` from it |
 
 ## Frontend (Vite build-time)
 
