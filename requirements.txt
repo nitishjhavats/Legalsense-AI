@@ -38,6 +38,6 @@ httpx==0.28.1
 PyMuPDF==1.27.2.3
 
 # ── Testing ─────────────────────────────────────────────────
-pytest==8.4.1
+pytest==9.0.3
 pytest-asyncio==1.0.0
 pytest-cov==6.2.1
